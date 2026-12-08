@@ -1,0 +1,135 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ExternalLink, Sparkles, Wand2 } from 'lucide-react';
+import AdminLayout from '../components/AdminLayout';
+import { THEME_LIST } from '../data/themes';
+import { ThemeCornerAccent, ThemeDivider } from '../components/ThemeOrnaments';
+
+export default function AdminThemes() {
+  return (
+    <AdminLayout
+      title="Galeri 10 Jenis Undangan Demo"
+      subtitle="Pilih tema favorit untuk melihat demo langsung atau gunakan sebagai dasar undangan klien baru"
+    >
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        {THEME_LIST.map((theme, idx) => (
+          <div
+            key={theme.id}
+            className="rounded-3xl border border-slate-200 bg-white overflow-hidden shadow-xs hover:shadow-xl transition flex flex-col"
+          >
+            {/* Miniature Live Theme Preview Card */}
+            <div
+              className="relative h-64 p-6 flex flex-col items-center justify-center text-center overflow-hidden"
+              style={{
+                backgroundColor: theme.palette.pageBg,
+                color: theme.palette.text,
+              }}
+            >
+              <ThemeCornerAccent color={theme.palette.accent} position="tl" />
+              <ThemeCornerAccent color={theme.palette.accent} position="tr" />
+              <ThemeCornerAccent color={theme.palette.accent} position="bl" />
+              <ThemeCornerAccent color={theme.palette.accent} position="br" />
+
+              <span
+                className="absolute top-3 left-1/2 -translate-x-1/2 rounded-full border px-3 py-0.5 text-[10px] font-bold uppercase tracking-widest"
+                style={{
+                  borderColor: theme.palette.border,
+                  backgroundColor: theme.palette.accentSoft,
+                  color: theme.palette.accent,
+                }}
+              >
+                Tema #{idx + 1} · {theme.category}
+              </span>
+
+              <p
+                className="text-[10px] uppercase tracking-[0.28em] mt-4 mb-1 opacity-80"
+                style={{ color: theme.palette.accent }}
+              >
+                The Wedding Of
+              </p>
+
+              <h3 className={`text-4xl leading-tight ${theme.fonts.script}`}>
+                Putri &amp; Putra
+              </h3>
+
+              <ThemeDivider ornament={theme.ornament} color={theme.palette.accent} className="my-2" />
+
+              <p className="text-[11px] tracking-[0.2em] uppercase opacity-75">
+                14 . 02 . 2027
+              </p>
+
+              <span
+                className="mt-4 inline-block rounded-full px-4 py-1 text-[11px] font-semibold shadow"
+                style={{
+                  backgroundColor: theme.palette.buttonBg,
+                  color: theme.palette.buttonText,
+                }}
+              >
+                Buka Undangan
+              </span>
+            </div>
+
+            {/* Info & Actions */}
+            <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <h4 className="font-bold text-slate-900 text-base">{theme.name}</h4>
+                  <div className="flex items-center -space-x-1">
+                    {theme.swatch.map((hex, i) => (
+                      <span
+                        key={i}
+                        className="h-4 w-4 rounded-full border border-slate-200"
+                        style={{ backgroundColor: hex }}
+                        title={hex}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <p className="text-xs text-slate-500 leading-relaxed">{theme.tagline}</p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
+                <a
+                  href={`/u/${theme.demoSlug}?to=Bapak+Tamu+Kehormatan`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  Lihat Demo
+                </a>
+                <Link
+                  to={`/admin/create?theme=${theme.id}`}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+                >
+                  <Wand2 className="w-3.5 h-3.5 text-amber-400" />
+                  Pakai Tema
+                </Link>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <Sparkles className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+          <div>
+            <p className="font-semibold text-sm text-amber-950">
+              Semua 10 Tema Dapat Diganti Kapan Saja!
+            </p>
+            <p className="text-xs text-amber-800 mt-0.5">
+              Konten yang sudah Anda ketik (nama mempelai, acara, storyboard, rekening gift, musik) otomatis mengikuti tema baru tanpa perlu mengetik ulang.
+            </p>
+          </div>
+        </div>
+        <Link
+          to="/admin/create"
+          className="shrink-0 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400 text-center"
+        >
+          Mulai Buat Undangan
+        </Link>
+      </div>
+    </AdminLayout>
+  );
+}
