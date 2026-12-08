@@ -114,6 +114,29 @@ export function ThemeDivider({ ornament, color = '#D4AF37', className = '' }) {
           <span className="h-[1px] w-12 opacity-40" style={{ backgroundColor: color }} />
         </div>
       );
+    case 'baroque':
+      return (
+        <div className={`flex items-center justify-center gap-3 my-4 ${className}`}>
+          <span className="h-[1px] w-14 opacity-50" style={{ backgroundColor: color }} />
+          <svg width="46" height="24" viewBox="0 0 46 24" fill="none">
+            <path d="M23 4 C27 10 34 10 42 12 C34 14 27 14 23 20 C19 14 12 14 4 12 C12 10 19 10 23 4 Z" stroke={color} strokeWidth="1.3" fill={color} fillOpacity="0.16" />
+            <circle cx="23" cy="12" r="2.2" fill={color} />
+          </svg>
+          <span className="h-[1px] w-14 opacity-50" style={{ backgroundColor: color }} />
+        </div>
+      );
+    case 'watercolor-floral':
+      return (
+        <div className={`flex items-center justify-center gap-2 my-4 ${className}`}>
+          <svg width="108" height="24" viewBox="0 0 108 24" fill="none">
+            <path d="M6 12 H40 M68 12 H102" stroke={color} strokeWidth="1" strokeOpacity="0.55" />
+            <ellipse cx="44" cy="10" rx="6" ry="3" transform="rotate(-20 44 10)" fill="#9CB395" fillOpacity="0.65" />
+            <ellipse cx="64" cy="10" rx="6" ry="3" transform="rotate(20 64 10)" fill="#9CB395" fillOpacity="0.65" />
+            <circle cx="54" cy="12" r="5" fill="#E8AE96" fillOpacity="0.75" />
+            <circle cx="54" cy="12" r="2" fill={color} />
+          </svg>
+        </div>
+      );
     case 'arabesque':
     default:
       return (
@@ -151,3 +174,107 @@ export function ThemeCornerAccent({ color = '#D4AF37', position = 'tl' }) {
     </svg>
   );
 }
+
+/* Video 1 Signature: Ornate Baroque Gold Oval Medallion Frame */
+export function BaroqueOvalMedallion({ topText = 'ALL OUR LOVE', title = 'Mr. & Mrs.', color = '#B89552' }) {
+  return (
+    <div className="relative mx-auto my-8 flex items-center justify-center w-64 h-80 sm:w-72 sm:h-88">
+      <svg viewBox="0 0 260 320" className="absolute inset-0 h-full w-full drop-shadow-md" fill="none">
+        <defs>
+          <linearGradient id="baroqueGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#E6C987" />
+            <stop offset="50%" stopColor={color} />
+            <stop offset="100%" stopColor="#8E6C32" />
+          </linearGradient>
+        </defs>
+        <ellipse cx="130" cy="160" rx="96" ry="126" stroke="url(#baroqueGold)" strokeWidth="4.5" />
+        <ellipse cx="130" cy="160" rx="87" ry="116" stroke="url(#baroqueGold)" strokeWidth="1.4" strokeDasharray="5 3" />
+        {/* Top Baroque Crest */}
+        <path d="M130 10 C122 24 114 28 102 32 C116 36 124 44 130 50 C136 44 144 36 158 32 C146 28 138 24 130 10 Z" fill="url(#baroqueGold)" />
+        {/* Bottom Baroque Crest */}
+        <path d="M130 310 C122 296 114 292 102 288 C116 284 124 276 130 270 C136 276 144 284 158 288 C146 292 138 296 130 310 Z" fill="url(#baroqueGold)" />
+        {/* Side Scrolls */}
+        <path d="M32 132 C16 145 16 175 32 188 M228 132 C244 145 244 175 228 188" stroke="url(#baroqueGold)" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M48 75 C28 84 22 105 35 120 M212 75 C232 84 238 105 225 120" stroke="url(#baroqueGold)" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M48 245 C28 236 22 215 35 200 M212 245 C232 236 238 215 225 200" stroke="url(#baroqueGold)" strokeWidth="2.5" strokeLinecap="round" />
+      </svg>
+      <div className="relative z-10 px-10 text-center">
+        <p className="font-cinzel text-[10px] uppercase tracking-[0.28em] text-[#847463] mb-2">
+          {topText}
+        </p>
+        <p className="font-cinzel text-lg sm:text-xl font-semibold tracking-[0.14em] text-[#4A3F35] leading-snug">
+          {title}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* Video 2 Signature: Watercolor Peach & Sage Corner Floral Garland */
+export function WatercolorFloralCorner({ position = 'tl' }) {
+  const posMap = {
+    tl: 'top-0 left-0',
+    tr: 'top-0 right-0 -scale-x-100',
+    bl: 'bottom-0 left-0 -scale-y-100',
+    br: 'bottom-0 right-0 -scale-x-100 -scale-y-100',
+  };
+  return (
+    <svg
+      viewBox="0 0 180 180"
+      className={`pointer-events-none absolute w-28 sm:w-36 opacity-80 ${posMap[position] || posMap.tl}`}
+      fill="none"
+    >
+      <path d="M10 140 C30 85 75 40 145 14" stroke="#8CA684" strokeWidth="1.8" strokeLinecap="round" />
+      <ellipse cx="42" cy="88" rx="16" ry="7" transform="rotate(-48 42 88)" fill="#A3B99C" fillOpacity="0.6" />
+      <ellipse cx="86" cy="44" rx="16" ry="7" transform="rotate(-18 86 44)" fill="#8CA684" fillOpacity="0.55" />
+      <circle cx="44" cy="48" r="20" fill="#F2C8B5" fillOpacity="0.72" />
+      <circle cx="44" cy="48" r="11" fill="#E5A48A" fillOpacity="0.65" />
+      <circle cx="78" cy="24" r="13" fill="#F7DFC4" fillOpacity="0.82" />
+      <circle cx="24" cy="84" r="12" fill="#F5D3C1" fillOpacity="0.78" />
+    </svg>
+  );
+}
+
+/* Video 3 Signature: Wooden Standing Easel with White Roses for Quote (QS. Ar-Rum: 21) */
+export function FloralEaselQuoteCard({ quote, source, greeting, openingText }) {
+  return (
+    <div className="relative mx-auto max-w-md pt-4 pb-10">
+      {/* Wooden Easel Legs behind */}
+      <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-0 w-64 h-20 flex justify-between px-6">
+        <div className="w-2.5 h-20 bg-gradient-to-b from-[#9E6B3B] to-[#6B4420] rotate-[10deg] rounded-b" />
+        <div className="w-2.5 h-16 bg-gradient-to-b from-[#8A5A2E] to-[#5B391B] rounded-b opacity-85" />
+        <div className="w-2.5 h-20 bg-gradient-to-b from-[#9E6B3B] to-[#6B4420] -rotate-[10deg] rounded-b" />
+      </div>
+
+      {/* White Canvas Board on Wooden Ledge */}
+      <div className="relative z-10 rounded-xl border-2 border-[#E7DEC8] bg-[#FFFDF9] px-7 py-9 shadow-[0_18px_40px_rgba(30,50,40,0.16)] text-center">
+        {/* Top-left White Rose Garland SVG */}
+        <svg viewBox="0 0 150 130" className="pointer-events-none absolute -top-5 -left-5 w-32 drop-shadow-sm" fill="none">
+          <ellipse cx="48" cy="76" rx="18" ry="8" transform="rotate(-55 48 76)" fill="#3F6E52" />
+          <ellipse cx="86" cy="36" rx="18" ry="8" transform="rotate(-15 86 36)" fill="#4D7E60" />
+          <ellipse cx="32" cy="48" rx="16" ry="7" transform="rotate(-70 32 48)" fill="#2F5940" />
+          {/* White roses */}
+          <circle cx="52" cy="46" r="20" fill="#FFFDF7" stroke="#E5DAC2" strokeWidth="1.5" />
+          <circle cx="52" cy="46" r="11" fill="#F6EFE0" />
+          <circle cx="84" cy="28" r="14" fill="#FFFDF7" stroke="#E5DAC2" strokeWidth="1.3" />
+          <circle cx="34" cy="74" r="13" fill="#FFFDF7" stroke="#E5DAC2" strokeWidth="1.3" />
+        </svg>
+
+        <p className="font-script text-3xl text-[#1E5042] mb-2">
+          {source || greeting}
+        </p>
+        <p className="text-xs sm:text-sm text-[#5B564C] leading-relaxed mb-4">
+          {openingText}
+        </p>
+        {quote && (
+          <p className="font-cormorant text-lg italic leading-relaxed text-[#23332C]">
+            “{quote}”
+          </p>
+        )}
+      </div>
+      {/* Wooden Easel Bottom Shelf Bar */}
+      <div className="relative z-20 mx-auto -mt-1 h-3 w-[94%] rounded-full bg-gradient-to-r from-[#8C5B2F] via-[#B47E48] to-[#8C5B2F] shadow" />
+    </div>
+  );
+}
+

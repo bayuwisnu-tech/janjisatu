@@ -34,7 +34,20 @@ function loadDB() {
       return initial;
     }
     const raw = fs.readFileSync(DB_PATH, 'utf-8');
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    // Auto-merge any newly added seed demo invitations that are not yet in db.json
+    const fresh = createInitialDatabase();
+    let changed = false;
+    for (const demoInv of fresh.invitations) {
+      if (!parsed.invitations.some((i) => i.id === demoInv.id || i.slug === demoInv.slug)) {
+        parsed.invitations.push(demoInv);
+        changed = true;
+      }
+    }
+    if (changed) {
+      fs.writeFileSync(DB_PATH, JSON.stringify(parsed, null, 2), 'utf-8');
+    }
+    return parsed;
   } catch (err) {
     console.error('Failed reading db.json, using fresh seed:', err.message);
     return createInitialDatabase();

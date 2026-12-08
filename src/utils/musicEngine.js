@@ -78,6 +78,18 @@ export const MUSIC_PRESETS = [
       196.0, 293.66, 392.0, 493.88, 392.0, 293.66,
     ],
   },
+  {
+    id: 'javanese-gamelan',
+    name: 'Gamelan Pendopo Jawa',
+    mood: 'Tradisional & Sakral',
+    tempo: 540,
+    wave: 'triangle',
+    // Pelog-inspired pentatonic chimes (C, Db, F, G, Ab)
+    notes: [
+      261.63, 277.18, 349.23, 392.0, 415.3, 392.0, 349.23, 277.18,
+      261.63, 349.23, 392.0, 523.25, 415.3, 392.0, 349.23, 261.63,
+    ],
+  },
 ];
 
 export class BackgroundMusicController {

@@ -699,7 +699,9 @@ export default function InvitationEditor() {
               {activeTab === 'theme' && (
                 <>
                   <div>
-                    <h3 className="font-bold text-slate-900 mb-1">Pilih Tema Undangan (10 Desain)</h3>
+                    <h3 className="font-bold text-slate-900 mb-1">
+                      Pilih Tema Undangan ({THEME_LIST.length} Desain)
+                    </h3>
                     <p className="text-xs text-slate-500 mb-3.5">
                       Klik salah satu tema di bawah ini — tampilan preview akan langsung berubah.
                     </p>

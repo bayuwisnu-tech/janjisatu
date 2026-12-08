@@ -103,7 +103,7 @@ export default function AdminDashboard() {
   return (
     <AdminLayout
       title="Dashboard Undangan"
-      subtitle="Kelola seluruh undangan klien & 10 demo tema pernikahan dalam satu tempat"
+      subtitle="Kelola seluruh undangan klien & 13 demo tema pernikahan dalam satu tempat"
       actions={
         <>
           <Link
@@ -111,7 +111,7 @@ export default function AdminDashboard() {
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50"
           >
             <Palette className="w-4 h-4 text-amber-600" />
-            Lihat 10 Tema
+            Lihat 13 Tema
           </Link>
           <Link
             to="/admin/create"
@@ -136,7 +136,7 @@ export default function AdminDashboard() {
               {
                 label: 'Total Undangan',
                 value: stats.totalInvitations,
-                sub: `${stats.customInvitations} undangan kustom + 10 demo`,
+                sub: `${stats.customInvitations} undangan kustom + ${stats.totalInvitations - stats.customInvitations} demo`,
                 icon: HeartHandshake,
                 accent: 'bg-amber-100 text-amber-700',
               },
@@ -205,7 +205,7 @@ export default function AdminDashboard() {
                 },
                 {
                   key: 'demo',
-                  label: `10 Demo (${(data?.invitations || []).filter((i) => i.isDemo).length})`,
+                  label: `Demo (${(data?.invitations || []).filter((i) => i.isDemo).length})`,
                 },
               ].map((tab) => (
                 <button

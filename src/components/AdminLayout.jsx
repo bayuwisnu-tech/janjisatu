@@ -28,7 +28,7 @@ export default function AdminLayout({ children, title, subtitle, actions }) {
 
   const navItems = [
     { to: '/admin', label: 'Dashboard Undangan', icon: LayoutDashboard, end: true },
-    { to: '/admin/themes', label: '10 Tema Demo', icon: Palette },
+    { to: '/admin/themes', label: '13 Tema Demo', icon: Palette },
     { to: '/admin/create', label: 'Buat Undangan Baru', icon: PlusCircle },
     { to: '/admin/settings', label: 'Pengaturan Admin', icon: Settings },
   ];

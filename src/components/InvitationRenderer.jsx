@@ -24,7 +24,14 @@ import {
   X,
 } from 'lucide-react';
 import { getThemeById } from '../data/themes';
-import { ThemeCornerAccent, ThemeDivider } from './ThemeOrnaments';
+import {
+  BaroqueOvalMedallion,
+  FloralEaselQuoteCard,
+  ThemeCornerAccent,
+  ThemeDivider,
+  WatercolorFloralCorner,
+} from './ThemeOrnaments';
+import SignatureOpeningGate from './OpeningGates';
 import SmartImage from './SmartImage';
 import {
   buildGoogleCalendarUrl,
@@ -177,8 +184,20 @@ export default function InvitationRenderer({
     ...(showResepsi && invitation.resepsi ? [{ key: 'resepsi', data: invitation.resepsi }] : []),
   ];
 
-  // Opening Envelope Cover Gate
+  // Opening Envelope Cover Gate (Signature Animated Gates for 3 Video-Inspired Themes)
   if (!isOpened) {
+    if (theme.openingGate) {
+      return (
+        <SignatureOpeningGate
+          gateType={theme.openingGate}
+          invitation={invitation}
+          guestName={guestName}
+          primaryDate={primaryEvent?.date}
+          onComplete={handleOpenInvitation}
+        />
+      );
+    }
+
     return (
       <div
         className={`relative min-h-screen w-full overflow-hidden flex items-center justify-center p-5 ${fonts.body}`}
@@ -270,9 +289,13 @@ export default function InvitationRenderer({
   }
 
   // Opened Full Wedding Invitation
+  const isIvoryWax = invitation.themeId === 'ivory-wax-seal';
+  const isRibbonFloral = invitation.themeId === 'ribbon-floral-gate';
+  const isJogloDoor = invitation.themeId === 'joglo-heritage-door';
+
   return (
     <div
-      className={`min-h-screen w-full pb-28 ${fonts.body}`}
+      className={`min-h-screen w-full pb-28 ${fonts.body} ${isIvoryWax ? 'linen-texture' : ''}`}
       style={{ backgroundColor: palette.pageBg, color: palette.text }}
     >
       {/* Floating Music Button */}
@@ -315,17 +338,34 @@ export default function InvitationRenderer({
             <div className="absolute inset-0" style={{ background: palette.heroOverlay }} />
           </div>
 
-          <div className="relative z-10 max-w-lg animate-fade-in-up">
-            <span
-              className="inline-block rounded-full border px-4 py-1 text-[11px] uppercase tracking-[0.28em] mb-4 backdrop-blur-sm"
-              style={{
-                borderColor: palette.border,
-                backgroundColor: palette.accentSoft,
-                color: palette.accent,
-              }}
-            >
-              We Are Getting Married
-            </span>
+          <div className="relative z-10 max-w-lg animate-fade-in-up w-full">
+            {isRibbonFloral && (
+              <>
+                <WatercolorFloralCorner position="tl" />
+                <WatercolorFloralCorner position="tr" />
+              </>
+            )}
+
+            {isJogloDoor && (
+              <div className="mb-3 flex items-center justify-center gap-4 text-white/85 animate-dove">
+                <span className="text-xs tracking-[0.28em] uppercase bg-[#1E5042]/80 border border-[#D8AC45]/60 rounded-full px-4 py-1 text-[#F6E5B2]">
+                  ✦ Pendopo Heritage ✦
+                </span>
+              </div>
+            )}
+
+            {!isJogloDoor && (
+              <span
+                className="inline-block rounded-full border px-4 py-1 text-[11px] uppercase tracking-[0.28em] mb-4 backdrop-blur-sm"
+                style={{
+                  borderColor: palette.border,
+                  backgroundColor: palette.accentSoft,
+                  color: palette.accent,
+                }}
+              >
+                {isIvoryWax ? 'Thank You For Celebrating With Us' : 'We Are Getting Married'}
+              </span>
+            )}
 
             <h1 className={`text-5xl sm:text-6xl leading-tight mb-3 ${fonts.script}`} style={{ color: palette.text }}>
               {invitation.bride?.nickname} &amp; {invitation.groom?.nickname}
@@ -337,78 +377,132 @@ export default function InvitationRenderer({
 
             <ThemeDivider ornament={theme.ornament} color={palette.accent} />
 
-            {/* Countdown Boxes */}
-            <div className="grid grid-cols-4 gap-2.5 sm:gap-3.5 mt-6">
-              {[
-                { label: 'Hari', val: countdown.days },
-                { label: 'Jam', val: countdown.hours },
-                { label: 'Menit', val: countdown.minutes },
-                { label: 'Detik', val: countdown.seconds },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-2xl border py-3 px-2 backdrop-blur-md"
-                  style={{
-                    backgroundColor: theme.isDark ? 'rgba(20, 20, 28, 0.72)' : 'rgba(255, 255, 255, 0.8)',
-                    borderColor: palette.border,
-                  }}
-                >
-                  <div className={`text-2xl sm:text-3xl font-bold ${fonts.display}`} style={{ color: palette.accent }}>
-                    {String(item.val).padStart(2, '0')}
-                  </div>
-                  <div className="text-[11px] uppercase tracking-wider mt-0.5" style={{ color: palette.textMuted }}>
-                    {item.label}
-                  </div>
+            {/* Countdown Display: Big Days Hero for Ribbon Floral (Video 2), 4-Box Grid for others */}
+            {isRibbonFloral ? (
+              <div
+                className="mt-6 rounded-3xl border px-6 py-6 backdrop-blur-md shadow-sm"
+                style={{
+                  backgroundColor: 'rgba(255, 255, 255, 0.85)',
+                  borderColor: palette.border,
+                }}
+              >
+                <p className="text-[10px] uppercase tracking-[0.3em] mb-1" style={{ color: palette.textMuted }}>
+                  Menuju Hari Bahagia
+                </p>
+                <div className={`text-6xl font-light leading-none ${fonts.display}`} style={{ color: palette.text }}>
+                  {countdown.days}
                 </div>
-              ))}
-            </div>
+                <p className="text-xs uppercase tracking-[0.28em] mt-1 mb-4" style={{ color: palette.accent }}>
+                  Hari Lagi
+                </p>
+                <div className="flex items-center justify-center gap-6 border-t pt-3" style={{ borderColor: palette.border }}>
+                  {[
+                    { label: 'Jam', val: countdown.hours },
+                    { label: 'Menit', val: countdown.minutes },
+                    { label: 'Detik', val: countdown.seconds },
+                  ].map((item) => (
+                    <div key={item.label}>
+                      <div className={`text-xl font-semibold ${fonts.display}`} style={{ color: palette.text }}>
+                        {String(item.val).padStart(2, '0')}
+                      </div>
+                      <div className="text-[10px] uppercase tracking-widest" style={{ color: palette.textMuted }}>
+                        {item.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-4 gap-2.5 sm:gap-3.5 mt-6">
+                {[
+                  { label: 'Hari', val: countdown.days },
+                  { label: 'Jam', val: countdown.hours },
+                  { label: 'Menit', val: countdown.minutes },
+                  { label: 'Detik', val: countdown.seconds },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="rounded-2xl border py-3 px-2 backdrop-blur-md"
+                    style={{
+                      backgroundColor: theme.isDark ? 'rgba(20, 20, 28, 0.72)' : 'rgba(255, 255, 255, 0.82)',
+                      borderColor: palette.border,
+                    }}
+                  >
+                    <div className={`text-2xl sm:text-3xl font-bold ${fonts.display}`} style={{ color: palette.accent }}>
+                      {String(item.val).padStart(2, '0')}
+                    </div>
+                    <div className="text-[11px] uppercase tracking-wider mt-0.5" style={{ color: palette.textMuted }}>
+                      {item.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
         {/* 2. GREETING & QUOTE */}
         <section className="px-5 py-12">
-          <div
-            className={`relative border p-7 sm:p-10 text-center ${cardRadius}`}
-            style={{
-              backgroundColor: palette.surface,
-              borderColor: palette.border,
-            }}
-          >
-            <ThemeCornerAccent color={palette.accent} position="tl" />
-            <ThemeCornerAccent color={palette.accent} position="tr" />
-            <ThemeCornerAccent color={palette.accent} position="bl" />
-            <ThemeCornerAccent color={palette.accent} position="br" />
+          {isJogloDoor ? (
+            <FloralEaselQuoteCard
+              greeting={invitation.greeting}
+              openingText={invitation.openingText}
+              quote={invitation.quote?.text}
+              source={invitation.quote?.source}
+            />
+          ) : (
+            <div
+              className={`relative overflow-hidden border p-7 sm:p-10 text-center ${cardRadius}`}
+              style={{
+                backgroundColor: palette.surface,
+                borderColor: palette.border,
+              }}
+            >
+              {isRibbonFloral ? (
+                <>
+                  <WatercolorFloralCorner position="tl" />
+                  <WatercolorFloralCorner position="br" />
+                </>
+              ) : (
+                <>
+                  <ThemeCornerAccent color={palette.accent} position="tl" />
+                  <ThemeCornerAccent color={palette.accent} position="tr" />
+                  <ThemeCornerAccent color={palette.accent} position="bl" />
+                  <ThemeCornerAccent color={palette.accent} position="br" />
+                </>
+              )}
 
-            {invitation.themeId === 'emerald-velvet' && (
-              <p className="font-amiri text-2xl mb-2" style={{ color: palette.accent }}>
-                بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
+              {invitation.themeId === 'emerald-velvet' && (
+                <p className="font-amiri text-2xl mb-2" style={{ color: palette.accent }}>
+                  بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
+                </p>
+              )}
+
+              <p className={`text-lg sm:text-xl font-semibold mb-3 ${fonts.display}`} style={{ color: palette.accent }}>
+                {invitation.greeting || "Assalamu'alaikum Wr. Wb."}
               </p>
-            )}
+              <p className="text-sm sm:text-base leading-relaxed mb-6" style={{ color: palette.textMuted }}>
+                {invitation.openingText}
+              </p>
 
-            <p className={`text-lg sm:text-xl font-semibold mb-3 ${fonts.display}`} style={{ color: palette.accent }}>
-              {invitation.greeting || "Assalamu'alaikum Wr. Wb."}
-            </p>
-            <p className="text-sm sm:text-base leading-relaxed mb-6" style={{ color: palette.textMuted }}>
-              {invitation.openingText}
-            </p>
-
-            {invitation.quote?.text && (
-              <div
-                className="rounded-2xl border px-5 py-5 italic"
-                style={{
-                  backgroundColor: palette.surfaceAlt,
-                  borderColor: palette.border,
-                }}
-              >
-                <p className="text-sm sm:text-base leading-relaxed">“{invitation.quote.text}”</p>
-                {invitation.quote.source && (
-                  <p className="mt-2.5 text-xs font-semibold not-italic tracking-wider uppercase" style={{ color: palette.accent }}>
-                    — {invitation.quote.source}
-                  </p>
-                )}
-              </div>
-            )}
-          </div>
+              {invitation.quote?.text && (
+                <div
+                  className="rounded-2xl border px-5 py-5 italic"
+                  style={{
+                    backgroundColor: palette.surfaceAlt,
+                    borderColor: palette.border,
+                  }}
+                >
+                  <p className="text-sm sm:text-base leading-relaxed">“{invitation.quote.text}”</p>
+                  {invitation.quote.source && (
+                    <p className="mt-2.5 text-xs font-semibold not-italic tracking-wider uppercase" style={{ color: palette.accent }}>
+                      — {invitation.quote.source}
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
         </section>
 
         {/* 3. COUPLE PROFILES (WANITA & PRIA) */}
@@ -1016,13 +1110,23 @@ export default function InvitationRenderer({
           <p className="text-sm leading-relaxed max-w-md mx-auto mb-5" style={{ color: palette.textMuted }}>
             {invitation.closingText}
           </p>
-          <p className="text-xs uppercase tracking-[0.25em] mb-2" style={{ color: palette.accent }}>
-            Kami Yang Berbahagia
-          </p>
-          <h3 className={`text-4xl mb-4 ${fonts.script}`}>
-            {invitation.bride?.nickname} &amp; {invitation.groom?.nickname}
-          </h3>
-          <ThemeDivider ornament={theme.ornament} color={palette.accent} />
+          {isIvoryWax ? (
+            <BaroqueOvalMedallion
+              topText="ALL OUR LOVE"
+              title={`${invitation.bride?.nickname || ''} & ${invitation.groom?.nickname || ''}`}
+              color={palette.accent}
+            />
+          ) : (
+            <>
+              <p className="text-xs uppercase tracking-[0.25em] mb-2" style={{ color: palette.accent }}>
+                Kami Yang Berbahagia
+              </p>
+              <h3 className={`text-4xl mb-4 ${fonts.script}`}>
+                {invitation.bride?.nickname} &amp; {invitation.groom?.nickname}
+              </h3>
+              <ThemeDivider ornament={theme.ornament} color={palette.accent} />
+            </>
+          )}
           <p className="text-[11px] opacity-60 mt-6 flex items-center justify-center gap-1">
             <Sparkles className="w-3 h-3" /> Dibuat dengan Janji Kita Digital Invitation
           </p>
