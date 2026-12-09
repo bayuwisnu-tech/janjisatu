@@ -32,6 +32,7 @@ import {
   WatercolorFloralCorner,
 } from './ThemeOrnaments';
 import SignatureOpeningGate from './OpeningGates';
+import JogloHeritageLayout from './JogloHeritageLayout';
 import SmartImage from './SmartImage';
 import {
   buildGoogleCalendarUrl,
@@ -44,7 +45,14 @@ import {
 } from '../utils/formatters';
 import { BackgroundMusicController } from '../utils/musicEngine';
 
-export default function InvitationRenderer({
+export default function InvitationRenderer(props) {
+  if (props.invitation?.themeId === 'joglo-heritage-door') {
+    return <JogloHeritageLayout {...props} />;
+  }
+  return <StandardInvitationRenderer {...props} />;
+}
+
+function StandardInvitationRenderer({
   invitation,
   rsvps = [],
   guestName = '',

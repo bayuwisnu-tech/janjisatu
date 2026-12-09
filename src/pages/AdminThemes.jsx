@@ -58,22 +58,30 @@ function SignatureMiniPreview({ theme }) {
     );
   }
 
-  // joglo-heritage-door
+  // joglo-heritage-door (Twin Emerald & Gold Sliding Doors)
   return (
-    <div className="relative h-64 bg-gradient-to-b from-[#13332B] to-[#1E5042] flex items-center justify-center overflow-hidden">
-      <span className="absolute top-3 left-1/2 -translate-x-1/2 z-20 rounded-full bg-[#D8AC45] text-[#13332B] px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider shadow">
-        ★ Signature · Pintu 3D Jawa
+    <div className="relative h-64 bg-[#16382b] flex items-center justify-center overflow-hidden">
+      {/* Twin Emerald Doors with Gold Border */}
+      <div
+        className="absolute inset-y-0 left-0 w-1/2 border-4 border-[#d4af37] border-r-2"
+        style={{ background: 'linear-gradient(135deg, #234f3d, #16382b)' }}
+      />
+      <div
+        className="absolute inset-y-0 right-0 w-1/2 border-4 border-[#d4af37] border-l-2"
+        style={{ background: 'linear-gradient(225deg, #234f3d, #16382b)' }}
+      />
+      <span className="absolute top-3 left-1/2 -translate-x-1/2 z-20 rounded-full bg-[#d4af37] text-[#16382b] px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider shadow whitespace-nowrap">
+        ★ Signature · Pintu Jawa Zamrud
       </span>
-      {/* Miniature Emerald Arched Javanese Door */}
-      <div className="relative mt-5 h-48 w-36 rounded-t-[80px] border-4 border-[#D8AC45] bg-gradient-to-b from-[#24604F] to-[#153B30] shadow-2xl flex flex-col items-center justify-center">
-        {/* Top crimson blossom */}
-        <span className="absolute -top-3 left-1/2 -translate-x-1/2 h-6 w-6 rounded-full bg-[#D63031] border-2 border-[#FFD43B] shadow" />
-        {/* Gunungan mini SVG */}
-        <svg viewBox="0 0 60 76" className="w-14" fill="none">
-          <path d="M30 4 C20 18 8 34 8 56 C8 65 17 70 30 70 C43 70 52 65 52 56 C52 34 40 18 30 4 Z" fill="#111C18" stroke="#E4BE5E" strokeWidth="2.2" />
-          <path d="M30 12 V65 M19 46 C24 41 36 41 41 46" stroke="#E4BE5E" strokeWidth="1.5" />
+      <div className="relative z-10 mt-4 rounded-2xl bg-[#10291f]/85 border border-[#d4af37]/60 px-5 py-4 text-center shadow-xl">
+        <svg viewBox="0 0 60 76" className="w-11 mx-auto mb-1" fill="none">
+          <path d="M30 4 C20 18 8 34 8 56 C8 65 17 70 30 70 C43 70 52 65 52 56 C52 34 40 18 30 4 Z" fill="#10291f" stroke="#d4af37" strokeWidth="2.4" />
+          <path d="M30 12 V65 M19 46 C24 41 36 41 41 46" stroke="#f3e5ab" strokeWidth="1.5" />
         </svg>
-        <p className="mt-2 font-script text-xl text-[#FBF5E6]">Intan &amp; Eric</p>
+        <p className="font-cinzel-dec text-sm font-bold text-[#f3e5ab]">Intan &amp; Eric</p>
+        <span className="mt-2 inline-block rounded-full bg-[#d4af37] text-[#16382b] text-[10px] font-bold px-3 py-0.5">
+          Buka Undangan
+        </span>
       </div>
     </div>
   );
