@@ -23,6 +23,7 @@ import {
   X,
 } from 'lucide-react';
 import SmartImage from './SmartImage';
+import AmbientParticles from './AmbientParticles';
 import {
   buildGoogleCalendarUrl,
   buildGoogleMapsEmbedUrl,
@@ -217,6 +218,7 @@ export default function JogloHeritageLayout({
 
   return (
     <div className="min-h-screen w-full bg-[#111111] text-white font-poppins flex justify-center overflow-x-hidden">
+      {!isPreview && <AmbientParticles type="gold-dust" color="#D4AF37" />}
       {/* 9:16 Mobile Stage Wrapper matching reference max-width: 430px */}
       <div
         ref={wrapperRef}
@@ -339,7 +341,7 @@ export default function JogloHeritageLayout({
               fallbackText={`${brideInitial} & ${groomInitial}`}
               accentColor="#d4af37"
               bgColor="#16382b"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover animate-ken-burns"
             />
             <div
               className="absolute inset-0"
@@ -694,7 +696,8 @@ export default function JogloHeritageLayout({
               {(invitation.gift.accounts || []).map((acc, idx) => (
                 <div
                   key={acc.id || idx}
-                  className="rounded-2xl border border-[#d4af37]/45 bg-white/[0.07] p-4"
+                  className="shimmer-card rounded-2xl border border-[#d4af37]/50 p-4 shadow-lg"
+                  style={{ background: 'linear-gradient(135deg, #234F3D 0%, #10291F 55%, #3B3517 100%)' }}
                 >
                   <span className="inline-block rounded bg-[#d4af37]/20 px-2 py-0.5 text-[10px] font-bold uppercase text-[#f3e5ab] mb-1">
                     {acc.bank}

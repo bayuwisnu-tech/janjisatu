@@ -20,6 +20,10 @@
 .font-poppins { font-family: 'Poppins', sans-serif; }
 .font-inter { font-family: 'Inter', sans-serif; }
 
+/* =========================================================
+   ROMANTIC WEDDING ANIMATION SUITE (GPU-ACCELERATED)
+   ========================================================= */
+
 @keyframes spinSlow {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -27,13 +31,42 @@
 
 @keyframes floatSlow {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes swayGentle {
+  0%, 100% { transform: rotate(-2.5deg) translateY(0px); }
+  50% { transform: rotate(2.5deg) translateY(-4px); }
+}
+
+@keyframes kenBurns {
+  0% { transform: scale(1.0) translate(0%, 0%); }
+  50% { transform: scale(1.09) translate(-1.2%, -1.5%); }
+  100% { transform: scale(1.0) translate(0%, 0%); }
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+
+@keyframes pulseHalo {
+  0%, 100% { transform: scale(1); opacity: 0.45; }
+  50% { transform: scale(1.16); opacity: 0.12; }
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.22); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.15); }
+  70% { transform: scale(1); }
 }
 
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(26px);
   }
   to {
     opacity: 1;
@@ -41,35 +74,73 @@
   }
 }
 
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% { opacity: 0.85; }
+  85% { opacity: 0.75; }
+  100% {
+    transform: translate3d(65px, 108vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@keyframes dustRise {
+  0% {
+    transform: translate3d(0, 105vh, 0) scale(0.5);
+    opacity: 0;
+  }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.65; }
+  100% {
+    transform: translate3d(-30px, -10vh, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.18; transform: scale(0.75); }
+  50% { opacity: 0.95; transform: scale(1.25); }
+}
+
+@keyframes soundBar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
 @keyframes doveFloat {
   0%, 100% { transform: translate(0px, 0px) rotate(-2deg); }
   50% { transform: translate(12px, -10px) rotate(3deg); }
 }
 
-@keyframes mistFade {
-  0% { opacity: 0.85; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.25); }
-}
+.animate-spin-slow { animation: spinSlow 9s linear infinite; }
+.animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+.animate-sway { animation: swayGentle 6.5s ease-in-out infinite; }
+.animate-ken-burns { animation: kenBurns 22s ease-in-out infinite; }
+.animate-pulse-halo { animation: pulseHalo 3.2s ease-in-out infinite; }
+.animate-heartbeat { animation: heartBeat 2.4s ease-in-out infinite; }
+.animate-fade-in-up { animation: fadeInUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-dove { animation: doveFloat 6s ease-in-out infinite; }
 
-.animate-spin-slow {
-  animation: spinSlow 9s linear infinite;
+.shimmer-card {
+  position: relative;
+  overflow: hidden;
 }
-
-.animate-float-slow {
-  animation: floatSlow 5s ease-in-out infinite;
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.7s ease-out both;
-}
-
-.animate-dove {
-  animation: doveFloat 6s ease-in-out infinite;
+.shimmer-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  animation: shimmerSweep 5.2s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .linen-texture {
   background-image:
-    repeating-linear-gradient(0deg, rgba(120, 100, 80, 0.03) 0px, rgba(120, 100, 80, 0.03) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(0deg, rgba(120, 100, 80, 0.035) 0px, rgba(120, 100, 80, 0.035) 1px, transparent 1px, transparent 4px),
     repeating-linear-gradient(90deg, rgba(120, 100, 80, 0.025) 0px, rgba(120, 100, 80, 0.025) 1px, transparent 1px, transparent 4px);
 }
 
@@ -77,16 +148,27 @@
   perspective: 1400px;
 }
 
+/* Scroll reveal helper classes */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* Custom subtle scrollbars */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.45);
+  background: rgba(148, 163, 184, 0.4);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
