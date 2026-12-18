@@ -34,7 +34,11 @@ import InvitationRenderer from '../components/InvitationRenderer';
 import ShareLinkModal from '../components/ShareLinkModal';
 import { THEME_LIST } from '../data/themes';
 import { api } from '../utils/api';
-import { BackgroundMusicController, MUSIC_PRESETS } from '../utils/musicEngine';
+import {
+  BackgroundMusicController,
+  MUSIC_PRESETS,
+  ROMANTIC_YOUTUBE_SUGGESTIONS,
+} from '../utils/musicEngine';
 import { sanitizeSlugClient } from '../utils/formatters';
 
 const BANK_OPTIONS = [
@@ -170,9 +174,10 @@ function createDefaultForm(themeId = 'keraton-royal') {
     music: {
       enabled: true,
       type: 'preset',
-      presetId: 'romantic-piano',
+      presetId: 'marry-you-ballad',
       customUrl: '',
-      title: 'Romantic Piano Serenade',
+      youtubeUrl: '',
+      title: 'Marry You Vibe — Romantic Pop Piano',
       autoplay: true,
     },
     gift: {
@@ -1418,11 +1423,12 @@ export default function InvitationEditor() {
 
                   {form.music?.enabled && (
                     <>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                         {[
-                          { key: 'preset', label: 'Musik Preset Bawaan' },
-                          { key: 'upload', label: 'Upload File MP3/Audio' },
-                          { key: 'url', label: 'Link URL MP3 Langsung' },
+                          { key: 'preset', label: 'Ballad Piano Romantis' },
+                          { key: 'youtube', label: 'YouTube (Lagu Asli)' },
+                          { key: 'upload', label: 'Upload File MP3' },
+                          { key: 'url', label: 'Link URL MP3' },
                         ].map((m) => (
                           <button
                             key={m.key}
@@ -1438,6 +1444,43 @@ export default function InvitationEditor() {
                           </button>
                         ))}
                       </div>
+
+                      {form.music.type === 'youtube' && (
+                        <div className="space-y-3 rounded-2xl border border-rose-200/80 bg-rose-50/40 p-4">
+                          <div>
+                            <label className="block text-xs font-semibold text-slate-800 mb-1">
+                              Link YouTube Lagu Romantis (Contoh: Bruno Mars — Marry You)
+                            </label>
+                            <input
+                              type="url"
+                              value={form.music.youtubeUrl || ''}
+                              onChange={(e) => updateNested('music', 'youtubeUrl', e.target.value)}
+                              placeholder="https://www.youtube.com/watch?v=..."
+                              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm outline-none focus:border-amber-500"
+                            />
+                          </div>
+                          <div>
+                            <p className="text-[11px] font-semibold text-slate-600 mb-2">
+                              Pilih Cepat Lagu Pernikahan Populer (1-Klik):
+                            </p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {ROMANTIC_YOUTUBE_SUGGESTIONS.map((song) => (
+                                <button
+                                  key={song.url}
+                                  type="button"
+                                  onClick={() => {
+                                    updateNested('music', 'youtubeUrl', song.url);
+                                    updateNested('music', 'title', song.title);
+                                  }}
+                                  className="rounded-full border border-rose-200 bg-white px-3 py-1 text-[11px] font-medium text-slate-700 hover:bg-rose-100/70 transition cursor-pointer"
+                                >
+                                  ♪ {song.title}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      )}
 
                       {form.music.type === 'preset' && (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
